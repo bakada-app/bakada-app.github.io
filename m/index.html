@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match reçu · Bakada</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1b18; --muted:#6b665e; --accent:#dc3b27; --line:#e6e1d8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151412; --fg:#f1ede6; --muted:#a9a296;
+  --accent:#ff6a52; --line:#2c2925; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+header { border-bottom: 1px solid var(--line); }
+header div { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem; display:flex;
+  gap:1rem; align-items:baseline; flex-wrap:wrap; }
+header a.brand { font-weight: 800; font-size: 1.2rem; color: var(--accent); text-decoration:none; }
+nav a { color: var(--muted); margin-right: .9rem; font-size: .95rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+.code { font-size: 2.6rem; font-weight: 700; letter-spacing: .25em; color: var(--accent); margin: .2rem 0 .8rem; text-align: center; }
+.btn { display: block; width: 100%; padding: 1.1rem 1rem; border-radius: 10px; border: 0; background: var(--accent);
+  color: #fff; font: 800 1.15rem/1.2 system-ui, sans-serif; text-align: center; text-decoration: none; letter-spacing: .03em; }
+.btn.ghost { background: transparent; color: var(--fg); border: 2px solid var(--fg); font-size: 1rem; padding: .8rem 1rem; cursor: pointer; }
+.btn.off { background: var(--line); color: var(--muted); }
+.muted { color: var(--muted); }
+h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+a { color: var(--accent); }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { border-top: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+footer { color: var(--muted); font-size: .9rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<header><div><a class="brand" href="../index.html">Bakada</a><nav><a href="../politique-de-confidentialite.html">Politique de confidentialité</a><a href="../conditions-utilisation.html">Conditions d'utilisation</a><a href="../suppression-compte.html">Supprimer son compte</a><a href="../mentions-legales.html">Mentions légales</a></nav></div></header>
+<main>
+<h1>Match reçu</h1>
+<p>On vous a envoyé un match noté sur Bakada.</p>
+<!-- Android : un seul bouton (Jules 2026-12-13, « comme les autres applis ») : adresse intent://
+     → Bakada s'ouvre sur le match si elle est installée, sinon Google Play s'ouvre sur Bakada.
+     Jamais de redirection automatique : la personne doit voir le code avant d'installer. -->
+<p id="android" hidden><a class="btn" id="open" href="https://play.google.com/store/apps/details?id=com.appsport.appsport">OUVRIR DANS BAKADA</a></p>
+<p id="other" hidden><span class="btn off">Bientôt sur l'App Store</span></p>
+<p id="desktop" hidden>Bakada est une appli pour téléphone Android (bientôt sur iPhone).
+<a href="https://play.google.com/store/apps/details?id=com.appsport.appsport">Voir Bakada sur Google Play</a>.</p>
+<p class="muted">Après l'installation, dans Bakada : onglet <b>MATCHS</b>, « Ajouter un match reçu »,
+avec ce code :</p>
+<p class="code" id="code">------</p>
+<p><button class="btn ghost" id="copy" type="button">COPIER LE CODE</button></p>
+<script>
+// Code lu dans l'adresse (?c=ABC123) ; même alphabet que l'appli (sans I, O, 0, 1)
+var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+if (!/^[A-HJ-NP-Z2-9]{6}$/.test(c)) c = '';
+if (c) document.getElementById('code').textContent = c;
+var ua = navigator.userAgent;
+if (/Android/i.test(ua)) {
+  document.getElementById('android').hidden = false;
+  // Même lien que celui envoyé, adressé à Bakada ; appli absente → Google Play
+  document.getElementById('open').href = 'intent://bakada-app.github.io/m?c=' + c +
+    '#Intent;scheme=https;package=com.appsport.appsport;end';
+} else if (/iPhone|iPad|iPod/i.test(ua)) {
+  document.getElementById('other').hidden = false;
+} else {
+  document.getElementById('desktop').hidden = false;
+}
+var copy = document.getElementById('copy');
+copy.onclick = function () {
+  var done = function () { copy.textContent = 'CODE COPIÉ'; };
+  if (navigator.clipboard && c) navigator.clipboard.writeText(c).then(done, function () {});
+};
+if (!c) copy.hidden = true;
+</script>
+
+<footer>Contact : <a href="mailto:bakada.app@gmail.com">bakada.app@gmail.com</a></footer>
+</main>
+</body>
+</html>
