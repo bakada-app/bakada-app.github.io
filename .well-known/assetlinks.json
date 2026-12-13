@@ -1,0 +1,18 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.appsport.appsport",
+      "sha256_cert_fingerprints": [
+        "23:01:2A:76:26:60:CC:9C:CE:10:D9:DF:58:CB:F5:78:19:9E:CE:AF:87:9E:8F:AA:9A:A9:7C:11:1F:CA:16:EA",
+        "35:E5:BD:ED:1C:75:E0:F4:CF:2D:0C:16:82:84:1A:7A:58:62:09:BB:79:94:6E:94:49:74:7F:CA:B2:9E:2D:90",
+        "76:16:98:32:7F:58:F7:11:33:E6:A7:ED:0C:03:21:DC:CE:C6:16:31:71:CE:A8:F6:40:A4:E5:02:9A:2B:80:82",
+        "A0:B5:03:31:DD:4F:2A:95:0F:4F:D9:21:FA:5C:9E:EA:AF:95:80:F2:24:76:FA:5F:EE:3E:D6:1C:6A:49:0A:2B",
+        "FC:4E:48:7C:37:D7:C4:64:06:DC:5A:11:72:CB:67:F1:60:73:F8:EE:61:08:EF:2D:FC:DD:E1:AF:73:01:84:CB"
+      ]
+    }
+  }
+]
